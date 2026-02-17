@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${project.name} + ' - TaskFlow'">Project - TaskFlow</title>
+    <link rel="stylesheet" th:href="@{/css/app-common.css}">
+</head>
+<body>
+<div class="app-layout">
+
+    <div th:replace="~{fragments/layout :: sidebar(${currentPage})}"></div>
+
+    <div class="main-content">
+        <header class="top-header">
+            <div class="header-left">
+                <h1 class="page-title" th:text="${project.name}">Project</h1>
+                <span class="badge badge-info" th:text="${projectType}">TYPE</span>
+                <button class="favorite-star" th:classappend="${isFavorite} ? 'active' : ''"
+                        th:attr="data-project-id=${project.id}"
+                        onclick="toggleProjectFavorite(this)">
+                    <span th:if="${isFavorite}">&#x2605;</span>
+                    <span th:unless="${isFavorite}">&#x2606;</span>
+                </button>
+            </div>
+            <div class="header-right">
+                <button class="icon-btn" onclick="openProjectSettings()" title="Project Settings">&#x2699;</button>
+                <div class="notification-wrapper" style="position: relative;">
+                    <button class="icon-btn" id="notificationBtn" onclick="toggleNotificationPanel()">&#x1f514;
+                        <span class="notification-count" id="notificationCount" style="display:none;">0</span>
+                    </button>
+                    <div class="notification-panel" id="notificationPanel">
+                        <div class="notification-panel-header">
+                            <span class="notification-panel-title">Notifications</span>
+                            <button class="btn btn-ghost btn-sm" onclick="markAllAsRead()">Mark all read</button>
+                        </div>
+                        <div class="notification-panel-body" id="notificationList">
+                            <div class="empty-state" style="padding: 20px;">
+                                <div class="empty-text">No notifications</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="page-body">
+            <!-- Project Description -->
+            <div class="card mb-24" th:if="${project.description != null}">
+                <div class="card-body">
+                    <p style="color: var(--text-secondary);" th:text="${project.description}">Description</p>
+                </div>
+            </div>
+
+            <!-- TODO Type: Kanban Board -->
+            <div th:if="${projectType == 'TODO'}">
+                <div class="flex justify-between items-center mb-16">
+                    <h3 style="color: var(--text-heading); font-weight: 700;">TODO Board</h3>
+                    <button class="btn btn-primary btn-sm" onclick="openAddTodoModal()">+ Add TODO</button>
+                </div>
+                <div class="kanban-board" id="kanbanBoard">
+                    <div class="kanban-column" data-status="COMPLETED">
+                        <div class="kanban-column-header">
+                            <span class="kanban-column-title" style="color: var(--success);">Completed</span>
+                            <span class="kanban-column-count" id="count-COMPLETED">0</span>
+                        </div>
+                        <div class="kanban-items" id="column-COMPLETED"
+                             ondragover="event.preventDefault();" ondrop="dropTodo(event, 'COMPLETED')">
+                        </div>
+                    </div>
+                    <div class="kanban-column" data-status="IN_PROGRESS">
+                        <div class="kanban-column-header">
+                            <span class="kanban-column-title" style="color: var(--info);">In Progress</span>
+                            <span class="kanban-column-count" id="count-IN_PROGRESS">0</span>
+                        </div>
+                        <div class="kanban-items" id="column-IN_PROGRESS"
+                             ondragover="event.preventDefault();" ondrop="dropTodo(event, 'IN_PROGRESS')">
+                        </div>
+                    </div>
+                    <div class="kanban-column" data-status="WAITING">
+                        <div class="kanban-column-header">
+                            <span class="kanban-column-title" style="color: var(--warning);">Waiting</span>
+                            <span class="kanban-column-count" id="count-WAITING">0</span>
+                        </div>
+                        <div class="kanban-items" id="column-WAITING"
+                             ondragover="event.preventDefault();" ondrop="dropTodo(event, 'WAITING')">
+                        </div>
+                    </div>
+                    <div class="kanban-column" data-status="ON_HOLD">
+                        <div class="kanban-column-header">
+                            <span class="kanban-column-title" style="color: var(--danger);">On Hold</span>
+                            <span class="kanban-column-count" id="count-ON_HOLD">0</span>
+                        </div>
+                        <div class="kanban-items" id="column-ON_HOLD"
+                             ondragover="event.preventDefault();" ondrop="dropTodo(event, 'ON_HOLD')">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SCHEDULE Type -->
+            <div th:if="${projectType == 'SCHEDULE'}">
+                <div class="flex justify-between items-center mb-16">
+                    <h3 style="color: var(--text-heading); font-weight: 700;">Schedules</h3>
+                    <button class="btn btn-primary btn-sm" onclick="openAddScheduleModal()">+ Add Schedule</button>
+                </div>
+                <div class="card">
+                    <div class="card-body" id="scheduleList">
+                        <!-- Loaded via JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- GENERAL / REPORT Type -->
+            <div th:if="${projectType == 'GENERAL' || projectType.contains('REPORT')}">
+                <div class="card mb-24">
+                    <div class="card-header">
+                        <h3>Project Info</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="settings-info-row">
+                            <span class="settings-info-label">Type</span>
+                            <span class="settings-info-value"><span class="badge badge-info" th:text="${projectType}">TYPE</span></span>
+                        </div>
+                        <div class="settings-info-row">
+                            <span class="settings-info-label">Status</span>
+                            <span class="settings-info-value" th:text="${project.status}">ACTIVE</span>
+                        </div>
+                        <div class="settings-info-row">
+                            <span class="settings-info-label">Created</span>
+                            <span class="settings-info-value" th:text="${#temporals.format(project.createdAt, 'yyyy-MM-dd HH:mm')}">Date</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Members</h3>
+                    </div>
+                    <div class="card-body" id="projectMembersList">
+                        <div class="empty-state">
+                            <div class="empty-text">Loading members...</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- TODO Modal (Add/Edit) -->
+<div class="modal-overlay" id="todoModal">
+    <div class="modal">
+        <div class="modal-header">
+            <h3 id="todoModalTitle">Add TODO</h3>
+            <button class="modal-close" onclick="closeModal('todoModal')">&times;</button>
+        </div>
+        <div class="modal-body">
+            <input type="hidden" id="todoId">
+            <div class="form-group">
+                <label for="todoTitle">Title</label>
+                <input type="text" id="todoTitle" class="form-control" placeholder="Enter title">
+            </div>
+            <div class="form-group">
+                <label for="todoDesc">Description</label>
+                <textarea id="todoDesc" class="form-control" rows="3" placeholder="Enter description"></textarea>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-ghost" onclick="closeModal('todoModal')">Cancel</button>
+            <button class="btn btn-primary" onclick="saveTodo()">Save</button>
+        </div>
+    </div>
+</div>
+
+<!-- Schedule Modal (Add/Edit) -->
+<div class="modal-overlay" id="scheduleModal">
+    <div class="modal">
+        <div class="modal-header">
+            <h3 id="scheduleModalTitle">Add Schedule</h3>
+            <button class="modal-close" onclick="closeModal('scheduleModal')">&times;</button>
+        </div>
+        <div class="modal-body">
+            <input type="hidden" id="scheduleId">
+            <div class="form-group">
+                <label for="schedTitle">Title</label>
+                <input type="text" id="schedTitle" class="form-control" placeholder="Enter title">
+            </div>
+            <div class="form-group">
+                <label for="schedDesc">Description</label>
+                <textarea id="schedDesc" class="form-control" rows="2" placeholder="Enter description"></textarea>
+            </div>
+            <div class="form-group">
+                <label for="schedStart">Start Time</label>
+                <input type="datetime-local" id="schedStart" class="form-control">
+            </div>
+            <div class="form-group">
+                <label for="schedEnd">End Time</label>
+                <input type="datetime-local" id="schedEnd" class="form-control">
+            </div>
+            <div class="form-group">
+                <label>
+                    <input type="checkbox" id="schedAllDay"> All Day
+                </label>
+            </div>
+            <div class="form-group">
+                <label for="schedNotify">Notify Before (minutes)</label>
+                <select id="schedNotify" class="form-control">
+                    <option value="">No notification</option>
+                    <option value="5">5 minutes</option>
+                    <option value="10">10 minutes</option>
+                    <option value="15">15 minutes</option>
+                    <option value="30">30 minutes</option>
+                    <option value="60">1 hour</option>
+                </select>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-ghost" onclick="closeModal('scheduleModal')">Cancel</button>
+            <button class="btn btn-primary" onclick="saveSchedule()">Save</button>
+        </div>
+    </div>
+</div>
+
+<!-- Project Settings Modal -->
+<div class="modal-overlay" id="projectSettingsModal">
+    <div class="modal">
+        <div class="modal-header">
+            <h3>Project Settings</h3>
+            <button class="modal-close" onclick="closeModal('projectSettingsModal')">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div class="form-group">
+                <label for="projName">Project Name</label>
+                <input type="text" id="projName" class="form-control" placeholder="Enter project name">
+            </div>
+            <div class="form-group">
+                <label for="projDesc">Description</label>
+                <textarea id="projDesc" class="form-control" rows="3" placeholder="Enter description"></textarea>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-danger btn-sm" onclick="deleteProject()" style="margin-right: auto;">Delete Project</button>
+            <button class="btn btn-ghost" onclick="closeModal('projectSettingsModal')">Cancel</button>
+            <button class="btn btn-primary" onclick="saveProjectSettings()">Save</button>
+        </div>
+    </div>
+</div>
+
+<script th:src="@{/js/common.js}"></script>
+<script th:inline="javascript">
+    const PROJECT_ID = /*[[${project.id}]]*/ 0;
+    const PROJECT_TYPE = /*[[${projectType}]]*/ 'GENERAL';
+    const PROJECT_NAME = /*[[${project.name}]]*/ '';
+    const PROJECT_DESC = /*[[${project.description}]]*/ '';
+</script>
+<script th:src="@{/js/project-detail.js}"></script>
+</body>
+</html>

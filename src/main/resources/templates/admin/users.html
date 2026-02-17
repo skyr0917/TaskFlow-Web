@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Management - TaskFlow</title>
+    <link rel="stylesheet" th:href="@{/css/app-common.css}">
+</head>
+<body>
+<div class="app-layout">
+
+    <div th:replace="~{fragments/layout :: sidebar(${currentPage})}"></div>
+
+    <div class="main-content">
+        <div th:replace="~{fragments/layout :: header('User Management')}"></div>
+
+        <div class="page-body">
+            <div class="card">
+                <div class="card-header">
+                    <h3>Users</h3>
+                    <button class="btn btn-primary btn-sm" onclick="openAddUserModal()">+ Add User</button>
+                </div>
+                <div class="card-body">
+                    <table class="data-table">
+                        <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Department</th>
+                            <th>Role</th>
+                            <th>Status</th>
+                            <th>Created</th>
+                            <th>Actions</th>
+                        </tr>
+                        </thead>
+                        <tbody id="userTable">
+                        <!-- Loaded via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- User Modal -->
+<div class="modal-overlay" id="userModal">
+    <div class="modal">
+        <div class="modal-header">
+            <h3 id="userModalTitle">Add User</h3>
+            <button class="modal-close" onclick="closeModal('userModal')">&times;</button>
+        </div>
+        <div class="modal-body">
+            <input type="hidden" id="userId">
+            <div class="form-group">
+                <label for="userName">Name</label>
+                <input type="text" id="userName" class="form-control" placeholder="Enter name">
+            </div>
+            <div class="form-group">
+                <label for="userEmail">Email</label>
+                <input type="email" id="userEmail" class="form-control" placeholder="Enter email">
+            </div>
+            <div class="form-group" id="passwordGroup">
+                <label for="userPassword">Password</label>
+                <input type="password" id="userPassword" class="form-control" placeholder="Min 8 characters">
+            </div>
+            <div class="form-group">
+                <label for="userDepartment">Department</label>
+                <select id="userDepartment" class="form-control">
+                    <option value="">-- Select --</option>
+                    <th:block th:each="dept : ${departments}">
+                        <option th:value="${dept.id()}" th:text="${dept.name()}"></option>
+                    </th:block>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="userRole">Role</label>
+                <select id="userRole" class="form-control">
+                    <option value="USER">USER</option>
+                    <option value="ADMIN">ADMIN</option>
+                </select>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-ghost" onclick="closeModal('userModal')">Cancel</button>
+            <button class="btn btn-primary" onclick="saveUser()">Save</button>
+        </div>
+    </div>
+</div>
+
+<!-- Projects Modal -->
+<div class="modal-overlay" id="projectsModal">
+    <div class="modal" style="max-width: 600px;">
+        <div class="modal-header">
+            <h3>User Projects</h3>
+            <button class="modal-close" onclick="closeModal('projectsModal')">&times;</button>
+        </div>
+        <div class="modal-body">
+            <table class="data-table">
+                <thead>
+                <tr><th>Name</th><th>Type</th><th>Status</th></tr>
+                </thead>
+                <tbody id="userProjectsTable"></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script th:src="@{/js/common.js}"></script>
+<script th:src="@{/js/admin-users.js}"></script>
+</body>
+</html>

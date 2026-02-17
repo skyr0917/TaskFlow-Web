@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: common}">
+    <title>글 작성</title>
+</head>
+<body>
+    <h1>게시판 글 작성</h1>
+
+    <form id="writeForm" action="#" th:action="@{/board/write}" method="post">
+        <div style="margin-bottom: 12px;">
+            <label for="title">제목</label><br>
+            <input type="text" id="title" name="title"
+                   style="width: 100%; padding: 8px; box-sizing: border-box;"
+                   placeholder="제목을 입력하세요" required>
+        </div>
+
+        <div id="editor"></div>
+        <input type="hidden" id="content" name="content">
+
+        <div style="margin-top: 12px;">
+            <button type="submit">등록</button>
+        </div>
+    </form>
+
+    <div th:replace="~{fragments/scripts :: common}"></div>
+
+    <script>
+        const editor = new toastui.Editor({
+            el: document.querySelector('#editor'),
+            height: '400px',
+            initialEditType: 'wysiwyg',
+            hideModeSwitch: true,
+            placeholder: '내용을 입력하세요.'
+        });
+
+        document.getElementById('writeForm').addEventListener('submit', function () {
+            document.getElementById('content').value = editor.getHTML();
+        });
+    </script>
+</body>
+</html>

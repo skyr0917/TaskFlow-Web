@@ -1,0 +1,23 @@
+spring:
+  application:
+    name: TaskFlow-Web
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/taskflow?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Seoul
+    username: taskflow
+    password: password1234
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.MySQLDialect
+
+jwt:
+  secret: dGFza2Zsb3ctd2ViLXNlY3JldC1rZXktZm9yLWp3dC10b2tlbi1nZW5lcmF0aW9uLTIwMjQ=
+  access-token-expiry: 1800000
+  refresh-token-expiry: 1209600000

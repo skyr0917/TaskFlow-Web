@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>회원가입 - TaskFlow</title>
+    <link rel="stylesheet" th:href="@{/css/auth.css}">
+</head>
+<body>
+
+<div class="auth-container">
+    <div class="auth-card">
+        <div class="auth-logo">
+            <div class="logo-icon">T</div>
+            <span class="logo-text">TaskFlow</span>
+        </div>
+
+        <div class="auth-title">
+            <h2>회원가입</h2>
+            <p>TaskFlow에 가입하여 팀과 함께 일하세요</p>
+        </div>
+
+        <div id="errorMessage" class="error-message"></div>
+        <div id="successMessage" class="success-message"></div>
+
+        <form id="signupForm" onsubmit="return false;">
+            <div class="form-group">
+                <label for="name">이름</label>
+                <input type="text" id="name" name="name" placeholder="이름을 입력하세요" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">이메일</label>
+                <input type="email" id="email" name="email" placeholder="name@example.com" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">비밀번호</label>
+                <input type="password" id="password" name="password" placeholder="8자 이상 입력하세요" minlength="8" required>
+            </div>
+
+            <button type="submit" id="signupBtn" class="btn btn-primary">회원가입</button>
+        </form>
+
+        <div class="auth-footer">
+            이미 계정이 있으신가요? <a th:href="@{/auth/login}">로그인</a>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.getElementById('signupForm').addEventListener('submit', async function () {
+        const name = document.getElementById('name').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const password = document.getElementById('password').value;
+        const errorEl = document.getElementById('errorMessage');
+        const successEl = document.getElementById('successMessage');
+        const signupBtn = document.getElementById('signupBtn');
+
+        errorEl.classList.remove('show');
+        errorEl.textContent = '';
+        successEl.classList.remove('show');
+        successEl.textContent = '';
+        signupBtn.disabled = true;
+        signupBtn.textContent = '가입 중...';
+
+        try {
+            const response = await fetch('/api/v1/auth/signup', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email, password, name })
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.message || '회원가입에 실패했습니다.');
+            }
+
+            successEl.textContent = '회원가입이 완료되었습니다. 로그인 페이지로 이동합니다.';
+            successEl.classList.add('show');
+
+            setTimeout(function () {
+                window.location.href = '/auth/login';
+            }, 1500);
+        } catch (error) {
+            errorEl.textContent = error.message;
+            errorEl.classList.add('show');
+            signupBtn.disabled = false;
+            signupBtn.textContent = '회원가입';
+        }
+    });
+</script>
+
+</body>
+</html>

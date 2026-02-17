@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Department Management - TaskFlow</title>
+    <link rel="stylesheet" th:href="@{/css/app-common.css}">
+</head>
+<body>
+<div class="app-layout">
+
+    <div th:replace="~{fragments/layout :: sidebar(${currentPage})}"></div>
+
+    <div class="main-content">
+        <div th:replace="~{fragments/layout :: header('Department Management')}"></div>
+
+        <div class="page-body">
+            <div class="card">
+                <div class="card-header">
+                    <h3>Departments</h3>
+                    <button class="btn btn-primary btn-sm" onclick="openModal('deptModal')">+ Add Department</button>
+                </div>
+                <div class="card-body">
+                    <table class="data-table">
+                        <thead>
+                        <tr>
+                            <th>Color</th>
+                            <th>Name</th>
+                            <th>Created</th>
+                            <th>Actions</th>
+                        </tr>
+                        </thead>
+                        <tbody id="departmentTable">
+                        <tr th:each="dept : ${departments}">
+                            <td>
+                                <span class="team-dot" th:style="'background:' + ${dept.color()}"></span>
+                            </td>
+                            <td th:text="${dept.name()}">-</td>
+                            <td class="text-muted text-sm" th:text="${#temporals.format(dept.createdAt(), 'yyyy-MM-dd')}">-</td>
+                            <td>
+                                <button class="btn btn-ghost btn-sm" th:onclick="'editDepartment(' + ${dept.id()} + ')'">Edit</button>
+                                <button class="btn btn-ghost btn-sm" style="color: var(--danger);" th:onclick="'deleteDepartment(' + ${dept.id()} + ')'">Delete</button>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Department Modal -->
+<div class="modal-overlay" id="deptModal">
+    <div class="modal">
+        <div class="modal-header">
+            <h3 id="deptModalTitle">Add Department</h3>
+            <button class="modal-close" onclick="closeModal('deptModal')">&times;</button>
+        </div>
+        <div class="modal-body">
+            <input type="hidden" id="deptId">
+            <div class="form-group">
+                <label for="deptName">Department Name</label>
+                <input type="text" id="deptName" class="form-control" placeholder="Enter department name">
+            </div>
+            <div class="form-group">
+                <label>Color</label>
+                <div class="color-options">
+                    <div class="color-option selected" style="background: #a78bfa;" data-color="#a78bfa" onclick="selectColor(this)"></div>
+                    <div class="color-option" style="background: #60a5fa;" data-color="#60a5fa" onclick="selectColor(this)"></div>
+                    <div class="color-option" style="background: #34d399;" data-color="#34d399" onclick="selectColor(this)"></div>
+                    <div class="color-option" style="background: #fbbf24;" data-color="#fbbf24" onclick="selectColor(this)"></div>
+                    <div class="color-option" style="background: #f87171;" data-color="#f87171" onclick="selectColor(this)"></div>
+                    <div class="color-option" style="background: #c084fc;" data-color="#c084fc" onclick="selectColor(this)"></div>
+                    <div class="color-option" style="background: #fb923c;" data-color="#fb923c" onclick="selectColor(this)"></div>
+                    <div class="color-option" style="background: #2dd4bf;" data-color="#2dd4bf" onclick="selectColor(this)"></div>
+                </div>
+                <input type="hidden" id="deptColor" value="#a78bfa">
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-ghost" onclick="closeModal('deptModal')">Cancel</button>
+            <button class="btn btn-primary" onclick="saveDepartment()">Save</button>
+        </div>
+    </div>
+</div>
+
+<script th:src="@{/js/common.js}"></script>
+<script th:src="@{/js/admin-departments.js}"></script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - TaskFlow</title>
+    <link rel="stylesheet" th:href="@{/css/app-common.css}">
+</head>
+<body>
+<div class="app-layout">
+
+    <div th:replace="~{fragments/layout :: sidebar(${currentPage})}"></div>
+
+    <div class="main-content">
+        <div th:replace="~{fragments/layout :: header('Dashboard')}"></div>
+
+        <div class="page-body">
+            <!-- Today's Schedule -->
+            <div class="card mb-24" th:if="${todaySchedules != null and !todaySchedules.isEmpty()}">
+                <div class="card-header">
+                    <h3>Today's Schedule</h3>
+                </div>
+                <div class="card-body">
+                    <div th:each="schedule : ${todaySchedules}" class="schedule-item">
+                        <div class="schedule-time" th:text="${#temporals.format(schedule.startTime(), 'HH:mm')}">09:00</div>
+                        <div class="schedule-info">
+                            <div class="schedule-title" th:text="${schedule.title()}">Meeting</div>
+                            <div class="schedule-desc" th:text="${schedule.description()}">Description</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- My Projects -->
+            <div class="flex justify-between items-center mb-16">
+                <h2 style="font-size: 18px; font-weight: 700; color: var(--text-heading);">My Projects</h2>
+            </div>
+
+            <div class="project-grid" th:if="${projects != null and !projects.isEmpty()}">
+                <div th:each="project : ${projects}" class="project-card"
+                     th:onclick="'location.href=\'/projects/' + ${project.id()} + '\''">
+                    <button class="favorite-star"
+                            th:classappend="${favoriteProjectIds.contains(project.id())} ? 'active' : ''"
+                            th:attr="data-project-id=${project.id()}"
+                            onclick="event.stopPropagation(); toggleFavorite(this);">
+                        <span th:if="${favoriteProjectIds.contains(project.id())}">&#x2605;</span>
+                        <span th:unless="${favoriteProjectIds.contains(project.id())}">&#x2606;</span>
+                    </button>
+                    <div class="project-name" th:text="${project.name()}">Project Name</div>
+                    <div class="project-desc" th:text="${project.description() != null ? project.description() : 'No description'}">Description</div>
+                    <div class="project-meta">
+                        <span class="badge badge-info" th:text="${project.projectType()}">GENERAL</span>
+                        <span class="badge badge-success" th:text="${project.status()}">ACTIVE</span>
+                    </div>
+                </div>
+            </div>
+
+            <div th:if="${projects == null or projects.isEmpty()}" class="empty-state">
+                <div class="empty-icon">&#x1f4c2;</div>
+                <div class="empty-text">No projects yet. Contact your administrator.</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script th:src="@{/js/common.js}"></script>
+<script th:src="@{/js/dashboard.js}"></script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<!-- Sidebar Fragment -->
+<nav th:fragment="sidebar(currentPage)" class="sidebar">
+    <div class="sidebar-logo">
+        <div class="logo-icon">T</div>
+        <span class="logo-text">TaskFlow</span>
+    </div>
+
+    <!-- Admin Menu -->
+    <div class="sidebar-section" sec:authorize="hasRole('ADMIN')">
+        <div class="sidebar-section-title">Admin</div>
+        <ul class="sidebar-nav">
+            <li><a th:href="@{/admin/dashboard}" th:classappend="${currentPage == 'admin-dashboard'} ? 'active' : ''">
+                <span class="nav-icon">&#x1f4ca;</span> Dashboard
+            </a></li>
+            <li><a th:href="@{/admin/departments}" th:classappend="${currentPage == 'admin-departments'} ? 'active' : ''">
+                <span class="nav-icon">&#x1f3e2;</span> Departments
+            </a></li>
+            <li><a th:href="@{/admin/users}" th:classappend="${currentPage == 'admin-users'} ? 'active' : ''">
+                <span class="nav-icon">&#x1f465;</span> Users
+            </a></li>
+            <li><a th:href="@{/admin/projects}" th:classappend="${currentPage == 'admin-projects'} ? 'active' : ''">
+                <span class="nav-icon">&#x1f4c1;</span> Projects
+            </a></li>
+        </ul>
+    </div>
+
+    <!-- User Menu -->
+    <div class="sidebar-section">
+        <div class="sidebar-section-title">Menu</div>
+        <ul class="sidebar-nav">
+            <li><a th:href="@{/dashboard}" th:classappend="${currentPage == 'dashboard'} ? 'active' : ''">
+                <span class="nav-icon">&#x1f3e0;</span> Dashboard
+            </a></li>
+            <li><a th:href="@{/settings}" th:classappend="${currentPage == 'settings'} ? 'active' : ''">
+                <span class="nav-icon">&#x2699;</span> Settings
+            </a></li>
+        </ul>
+    </div>
+
+    <!-- Favorites -->
+    <div class="sidebar-section" id="sidebarFavorites">
+        <div class="sidebar-section-title">Favorites</div>
+        <ul class="sidebar-nav" id="favoritesList">
+            <!-- Loaded via JS -->
+        </ul>
+    </div>
+
+    <!-- User Profile -->
+    <div class="sidebar-user">
+        <div class="user-avatar" th:text="${currentUser != null ? currentUser.name.substring(0,1) : 'U'}">U</div>
+        <div class="user-info">
+            <div class="user-name" th:text="${currentUser != null ? currentUser.name : 'User'}">User</div>
+            <div class="user-role" th:text="${currentUser != null ? currentUser.role : 'USER'}">USER</div>
+        </div>
+        <a href="#" onclick="logout()" style="color: var(--text-muted); font-size: 14px;">&#x23fb;</a>
+    </div>
+</nav>
+
+<!-- Header Fragment -->
+<header th:fragment="header(pageTitle)" class="top-header">
+    <div class="header-left">
+        <h1 class="page-title" th:text="${pageTitle}">Page Title</h1>
+    </div>
+    <div class="header-right">
+        <div class="notification-wrapper" style="position: relative;">
+            <button class="icon-btn" id="notificationBtn" onclick="toggleNotificationPanel()">
+                &#x1f514;
+                <span class="notification-count" id="notificationCount" style="display:none;">0</span>
+            </button>
+            <!-- Notification Panel Dropdown -->
+            <div class="notification-panel" id="notificationPanel">
+                <div class="notification-panel-header">
+                    <span class="notification-panel-title">Notifications</span>
+                    <button class="btn btn-ghost btn-sm" onclick="markAllAsRead()">Mark all read</button>
+                </div>
+                <div class="notification-panel-body" id="notificationList">
+                    <div class="empty-state" style="padding: 20px;">
+                        <div class="empty-text">No notifications</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+</html>

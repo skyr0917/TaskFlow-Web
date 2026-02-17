@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow - Glassmorphism Showcase</title>
+    <link rel="stylesheet" href="/css/sample-common.css">
+</head>
+<body>
+
+<div class="app-layout">
+    <!-- Glass Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-logo">
+            <div class="logo-icon">T</div>
+            <span class="logo-text">TaskFlow</span>
+        </div>
+
+        <div class="sidebar-section">
+            <ul class="sidebar-nav">
+                <li><a href="#" class="active">
+                    <span class="nav-icon">&#9776;</span> 대시보드
+                </a></li>
+                <li><a href="#">
+                    <span class="nav-icon">&#9744;</span> 업무 요청
+                    <span class="nav-badge">12</span>
+                </a></li>
+                <li><a href="#">
+                    <span class="nav-icon">&#128203;</span> 프로젝트
+                </a></li>
+                <li><a href="#">
+                    <span class="nav-icon">&#128197;</span> 일정
+                </a></li>
+                <li><a href="#">
+                    <span class="nav-icon">&#128200;</span> 리포트
+                </a></li>
+                <li><a href="#">
+                    <span class="nav-icon">&#9881;</span> 설정
+                </a></li>
+            </ul>
+        </div>
+
+        <div class="sidebar-section">
+            <div class="sidebar-section-title">내 팀</div>
+            <ul class="team-list">
+                <li><a href="#"><span class="team-dot" style="background:#a78bfa"></span> 개발팀</a></li>
+                <li><a href="#"><span class="team-dot" style="background:#34d399"></span> 디자인팀</a></li>
+                <li><a href="#"><span class="team-dot" style="background:#fbbf24"></span> 마케팅팀</a></li>
+                <li><a href="#"><span class="team-dot" style="background:#60a5fa"></span> 기획팀</a></li>
+            </ul>
+        </div>
+
+        <div class="sidebar-user">
+            <div class="user-avatar">김</div>
+            <div class="user-info">
+                <div class="user-name">김태현</div>
+                <div class="user-role">개발팀 리더</div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main -->
+    <div class="main-content">
+        <!-- Glass Header -->
+        <header class="top-header">
+            <div class="header-left">
+                <h1 class="page-title">대시보드</h1>
+            </div>
+            <div class="header-right">
+                <div class="theme-switcher">
+                    <button class="theme-btn active" data-theme="aurora">Aurora</button>
+                    <button class="theme-btn" data-theme="frost">Frost</button>
+                </div>
+                <div class="search-box">
+                    <span class="search-icon">&#128269;</span>
+                    <input type="text" placeholder="업무 검색...">
+                </div>
+                <button class="icon-btn" title="알림">
+                    &#128276;
+                    <span class="badge-dot"></span>
+                </button>
+                <button class="icon-btn" title="설정">&#9881;</button>
+                <button class="btn btn-primary btn-sm">+ 새 요청</button>
+            </div>
+        </header>
+
+        <div class="page-body">
+            <!-- Stat Cards -->
+            <div class="stat-grid">
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: var(--stat-icon-1-bg); color: var(--stat-icon-1-color);">&#128203;</div>
+                    <div class="stat-value">48</div>
+                    <div class="stat-label">전체 업무</div>
+                    <span class="stat-change up">&#9650; 12% 이번 주</span>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: var(--stat-icon-2-bg); color: var(--stat-icon-2-color);">&#9203;</div>
+                    <div class="stat-value">12</div>
+                    <div class="stat-label">진행중</div>
+                    <span class="stat-change up">&#9650; 3건 증가</span>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: var(--stat-icon-3-bg); color: var(--stat-icon-3-color);">&#9989;</div>
+                    <div class="stat-value">31</div>
+                    <div class="stat-label">완료</div>
+                    <span class="stat-change up">&#9650; 8% 이번 주</span>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: var(--stat-icon-4-bg); color: var(--stat-icon-4-color);">&#9888;</div>
+                    <div class="stat-value">5</div>
+                    <div class="stat-label">긴급 요청</div>
+                    <span class="stat-change down">&#9660; 2건 감소</span>
+                </div>
+            </div>
+
+            <!-- Content Grid -->
+            <div class="content-grid">
+                <!-- Left Column -->
+                <div class="left-col">
+                    <!-- Weekly Chart -->
+                    <div class="card mb-24">
+                        <div class="card-header">
+                            <h3>주간 업무 현황</h3>
+                            <div class="flex items-center gap-12">
+                                <span class="flex items-center gap-8 text-sm" style="color: var(--text-muted);">
+                                    <span style="width:10px;height:10px;border-radius:3px;background:var(--chart-bar-1);display:inline-block"></span> 요청
+                                </span>
+                                <span class="flex items-center gap-8 text-sm" style="color: var(--text-muted);">
+                                    <span style="width:10px;height:10px;border-radius:3px;background:var(--chart-bar-2);display:inline-block"></span> 완료
+                                </span>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="chart-placeholder">
+                                <div>
+                                    <div class="chart-bar" style="height:60px;background:var(--chart-bar-1)"></div>
+                                    <div class="chart-bar" style="height:45px;background:var(--chart-bar-2);margin-top:4px"></div>
+                                    <div class="text-xs" style="text-align:center;margin-top:6px;color:var(--text-muted)">월</div>
+                                </div>
+                                <div>
+                                    <div class="chart-bar" style="height:80px;background:var(--chart-bar-1)"></div>
+                                    <div class="chart-bar" style="height:50px;background:var(--chart-bar-2);margin-top:4px"></div>
+                                    <div class="text-xs" style="text-align:center;margin-top:6px;color:var(--text-muted)">화</div>
+                                </div>
+                                <div>
+                                    <div class="chart-bar" style="height:55px;background:var(--chart-bar-1)"></div>
+                                    <div class="chart-bar" style="height:65px;background:var(--chart-bar-2);margin-top:4px"></div>
+                                    <div class="text-xs" style="text-align:center;margin-top:6px;color:var(--text-muted)">수</div>
+                                </div>
+                                <div>
+                                    <div class="chart-bar" style="height:90px;background:var(--chart-bar-1)"></div>
+                                    <div class="chart-bar" style="height:70px;background:var(--chart-bar-2);margin-top:4px"></div>
+                                    <div class="text-xs" style="text-align:center;margin-top:6px;color:var(--text-muted)">목</div>
+                                </div>
+                                <div>
+                                    <div class="chart-bar" style="height:70px;background:var(--chart-bar-1)"></div>
+                                    <div class="chart-bar" style="height:55px;background:var(--chart-bar-2);margin-top:4px"></div>
+                                    <div class="text-xs" style="text-align:center;margin-top:6px;color:var(--text-muted)">금</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Requests Table -->
+                    <div class="card mb-24">
+                        <div class="card-header">
+                            <h3>최근 업무 요청</h3>
+                            <button class="btn btn-ghost btn-sm">전체보기 &rarr;</button>
+                        </div>
+                        <div class="card-body">
+                            <div class="request-row">
+                                <span class="priority-dot priority-high"></span>
+                                <div class="req-info">
+                                    <div class="req-title">결제 모듈 오류 수정 건</div>
+                                    <div class="req-meta">
+                                        <span>개발팀</span>
+                                        <span>&middot;</span>
+                                        <span>2시간 전</span>
+                                    </div>
+                                </div>
+                                <span class="badge badge-danger">긴급</span>
+                                <div class="avatar" style="background:linear-gradient(135deg,#ef4444,#f97316)">박</div>
+                            </div>
+                            <div class="request-row">
+                                <span class="priority-dot priority-high"></span>
+                                <div class="req-info">
+                                    <div class="req-title">API 응답 속도 개선 요청</div>
+                                    <div class="req-meta">
+                                        <span>개발팀</span>
+                                        <span>&middot;</span>
+                                        <span>3시간 전</span>
+                                    </div>
+                                </div>
+                                <span class="badge badge-warning">높음</span>
+                                <div class="avatar" style="background:linear-gradient(135deg,#f59e0b,#eab308)">이</div>
+                            </div>
+                            <div class="request-row">
+                                <span class="priority-dot priority-medium"></span>
+                                <div class="req-info">
+                                    <div class="req-title">메인 페이지 배너 디자인 변경</div>
+                                    <div class="req-meta">
+                                        <span>디자인팀</span>
+                                        <span>&middot;</span>
+                                        <span>5시간 전</span>
+                                    </div>
+                                </div>
+                                <span class="badge badge-primary">보통</span>
+                                <div class="avatar" style="background:linear-gradient(135deg,#6366f1,#8b5cf6)">정</div>
+                            </div>
+                            <div class="request-row">
+                                <span class="priority-dot priority-low"></span>
+                                <div class="req-info">
+                                    <div class="req-title">2월 마케팅 캠페인 기획서 검토</div>
+                                    <div class="req-meta">
+                                        <span>마케팅팀</span>
+                                        <span>&middot;</span>
+                                        <span>어제</span>
+                                    </div>
+                                </div>
+                                <span class="badge badge-info">낮음</span>
+                                <div class="avatar" style="background:linear-gradient(135deg,#3b82f6,#06b6d4)">한</div>
+                            </div>
+                            <div class="request-row">
+                                <span class="priority-dot priority-medium"></span>
+                                <div class="req-info">
+                                    <div class="req-title">신규 직원 온보딩 프로세스 개선</div>
+                                    <div class="req-meta">
+                                        <span>기획팀</span>
+                                        <span>&middot;</span>
+                                        <span>어제</span>
+                                    </div>
+                                </div>
+                                <span class="badge badge-primary">보통</span>
+                                <div class="avatar" style="background:linear-gradient(135deg,#10b981,#34d399)">최</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Data Table -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>프로젝트 현황</h3>
+                            <button class="btn btn-ghost btn-sm">필터 &#9662;</button>
+                        </div>
+                        <div class="card-body" style="padding:0;">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>프로젝트명</th>
+                                        <th>담당팀</th>
+                                        <th>상태</th>
+                                        <th>진행률</th>
+                                        <th>마감일</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td style="font-weight:600;color:var(--text-primary)">v2.0 리뉴얼</td>
+                                        <td>개발팀</td>
+                                        <td><span class="badge badge-success">진행중</span></td>
+                                        <td>
+                                            <div class="flex items-center gap-8">
+                                                <div class="progress-bar" style="width:100px;"><div class="bar" style="width:72%;background:var(--progress-1)"></div></div>
+                                                <span class="text-xs" style="color:var(--text-muted)">72%</span>
+                                            </div>
+                                        </td>
+                                        <td style="color:var(--text-muted)">2025-03-15</td>
+                                    </tr>
+                                    <tr>
+                                        <td style="font-weight:600;color:var(--text-primary)">모바일 앱 개발</td>
+                                        <td>개발팀</td>
+                                        <td><span class="badge badge-warning">검토중</span></td>
+                                        <td>
+                                            <div class="flex items-center gap-8">
+                                                <div class="progress-bar" style="width:100px;"><div class="bar" style="width:45%;background:var(--progress-3)"></div></div>
+                                                <span class="text-xs" style="color:var(--text-muted)">45%</span>
+                                            </div>
+                                        </td>
+                                        <td style="color:var(--text-muted)">2025-04-30</td>
+                                    </tr>
+                                    <tr>
+                                        <td style="font-weight:600;color:var(--text-primary)">브랜드 리디자인</td>
+                                        <td>디자인팀</td>
+                                        <td><span class="badge badge-success">진행중</span></td>
+                                        <td>
+                                            <div class="flex items-center gap-8">
+                                                <div class="progress-bar" style="width:100px;"><div class="bar" style="width:88%;background:var(--progress-2)"></div></div>
+                                                <span class="text-xs" style="color:var(--text-muted)">88%</span>
+                                            </div>
+                                        </td>
+                                        <td style="color:var(--text-muted)">2025-02-28</td>
+                                    </tr>
+                                    <tr>
+                                        <td style="font-weight:600;color:var(--text-primary)">봄 캠페인 기획</td>
+                                        <td>마케팅팀</td>
+                                        <td><span class="badge badge-info">대기</span></td>
+                                        <td>
+                                            <div class="flex items-center gap-8">
+                                                <div class="progress-bar" style="width:100px;"><div class="bar" style="width:20%;background:var(--progress-4)"></div></div>
+                                                <span class="text-xs" style="color:var(--text-muted)">20%</span>
+                                            </div>
+                                        </td>
+                                        <td style="color:var(--text-muted)">2025-05-01</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column -->
+                <div class="right-col">
+                    <!-- Team Progress -->
+                    <div class="card mb-24">
+                        <div class="card-header">
+                            <h3>팀별 진행률</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="team-progress-item">
+                                <span class="team-name">개발팀</span>
+                                <div class="progress-wrap">
+                                    <div class="progress-label">
+                                        <span>18/24 완료</span>
+                                        <span>75%</span>
+                                    </div>
+                                    <div class="progress-bar">
+                                        <div class="bar" style="width:75%;background:var(--progress-1)"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="team-progress-item">
+                                <span class="team-name">디자인팀</span>
+                                <div class="progress-wrap">
+                                    <div class="progress-label">
+                                        <span>6/8 완료</span>
+                                        <span>75%</span>
+                                    </div>
+                                    <div class="progress-bar">
+                                        <div class="bar" style="width:75%;background:var(--progress-2)"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="team-progress-item">
+                                <span class="team-name">마케팅팀</span>
+                                <div class="progress-wrap">
+                                    <div class="progress-label">
+                                        <span>4/10 완료</span>
+                                        <span>40%</span>
+                                    </div>
+                                    <div class="progress-bar">
+                                        <div class="bar" style="width:40%;background:var(--progress-3)"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="team-progress-item">
+                                <span class="team-name">기획팀</span>
+                                <div class="progress-wrap">
+                                    <div class="progress-label">
+                                        <span>3/6 완료</span>
+                                        <span>50%</span>
+                                    </div>
+                                    <div class="progress-bar">
+                                        <div class="bar" style="width:50%;background:var(--progress-4)"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Activity Feed -->
+                    <div class="card mb-24">
+                        <div class="card-header">
+                            <h3>최근 활동</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="activity-item">
+                                <div class="activity-dot" style="background:var(--success)"></div>
+                                <div>
+                                    <div class="activity-text">
+                                        <strong>박수진</strong>님이 <strong>"결제 모듈 오류 수정"</strong> 업무를 완료했습니다.
+                                    </div>
+                                    <div class="activity-time">10분 전</div>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-dot" style="background:var(--accent)"></div>
+                                <div>
+                                    <div class="activity-text">
+                                        <strong>이민호</strong>님이 새 업무 <strong>"API 문서 업데이트"</strong>를 등록했습니다.
+                                    </div>
+                                    <div class="activity-time">32분 전</div>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-dot" style="background:var(--warning)"></div>
+                                <div>
+                                    <div class="activity-text">
+                                        <strong>정유진</strong>님이 <strong>"배너 디자인"</strong>에 댓글을 남겼습니다.
+                                    </div>
+                                    <div class="activity-time">1시간 전</div>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-dot" style="background:var(--info)"></div>
+                                <div>
+                                    <div class="activity-text">
+                                        <strong>한지민</strong>님이 <strong>마케팅팀</strong>에 배정되었습니다.
+                                    </div>
+                                    <div class="activity-time">2시간 전</div>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-dot" style="background:var(--danger)"></div>
+                                <div>
+                                    <div class="activity-text">
+                                        <strong>"서버 모니터링 설정"</strong> 마감일이 내일입니다.
+                                    </div>
+                                    <div class="activity-time">3시간 전</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Actions -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>빠른 작업</h3>
+                        </div>
+                        <div class="card-body">
+                            <button class="btn btn-primary" style="width:100%;justify-content:center;margin-bottom:10px;">
+                                + 새 업무 요청
+                            </button>
+                            <button class="btn btn-ghost" style="width:100%;justify-content:center;margin-bottom:10px;border:1px solid var(--glass-border);">
+                                &#128203; 보고서 생성
+                            </button>
+                            <button class="btn btn-ghost" style="width:100%;justify-content:center;border:1px solid var(--glass-border);">
+                                &#128101; 팀원 초대
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+(function() {
+    function applyTheme(theme) {
+        document.body.className = 'theme-' + theme;
+        document.querySelectorAll('.theme-switcher .theme-btn').forEach(function(btn) {
+            btn.classList.toggle('active', btn.dataset.theme === theme);
+        });
+    }
+
+    // Load saved theme from API
+    fetch('/api/v1/users/me', {
+        headers: { 'Authorization': 'Bearer ' + (localStorage.getItem('accessToken') || '') }
+    })
+    .then(function(res) { return res.ok ? res.json() : Promise.reject(); })
+    .then(function(data) {
+        var theme = (data.data && data.data.theme) || 'aurora';
+        applyTheme(theme);
+    })
+    .catch(function() {
+        // Not logged in or error - keep Aurora default
+    });
+
+    // Theme button click handlers
+    document.querySelectorAll('.theme-switcher .theme-btn').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+            var theme = this.dataset.theme;
+            applyTheme(theme);
+
+            // Persist to DB
+            fetch('/api/v1/users/me', {
+                method: 'PUT',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': 'Bearer ' + (localStorage.getItem('accessToken') || '')
+                },
+                body: JSON.stringify({ theme: theme })
+            }).catch(function() {
+                // Fail silently - UI already updated
+            });
+        });
+    });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - TaskFlow</title>
+    <link rel="stylesheet" th:href="@{/css/app-common.css}">
+</head>
+<body>
+<div class="app-layout">
+
+    <div th:replace="~{fragments/layout :: sidebar(${currentPage})}"></div>
+
+    <div class="main-content">
+        <div th:replace="~{fragments/layout :: header('Admin Dashboard')}"></div>
+
+        <div class="page-body">
+            <!-- Stats -->
+            <div class="stat-grid">
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: var(--stat-icon-1-bg); color: var(--stat-icon-1-color);">&#x1f465;</div>
+                    <div class="stat-value" th:text="${totalUsers}">0</div>
+                    <div class="stat-label">Total Users</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: var(--stat-icon-2-bg); color: var(--stat-icon-2-color);">&#x1f3e2;</div>
+                    <div class="stat-value" th:text="${totalDepartments}">0</div>
+                    <div class="stat-label">Departments</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: var(--stat-icon-3-bg); color: var(--stat-icon-3-color);">&#x1f4c1;</div>
+                    <div class="stat-value" th:text="${totalProjects}">0</div>
+                    <div class="stat-label">Projects</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: var(--stat-icon-4-bg); color: var(--stat-icon-4-color);">&#x2705;</div>
+                    <div class="stat-value" th:text="${activeUsers}">0</div>
+                    <div class="stat-label">Active Users</div>
+                </div>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="card">
+                <div class="card-header">
+                    <h3>Quick Actions</h3>
+                </div>
+                <div class="card-body" style="display: flex; gap: 12px;">
+                    <a th:href="@{/admin/departments}" class="btn btn-primary">Manage Departments</a>
+                    <a th:href="@{/admin/users}" class="btn btn-primary">Manage Users</a>
+                    <a th:href="@{/admin/projects}" class="btn btn-primary">Manage Projects</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script th:src="@{/js/common.js}"></script>
+</body>
+</html>
